@@ -1,9 +1,11 @@
 const listing = require("../models/listing");
-const fs = require("fs");
 const mbxGeocoding = require("@mapbox/mapbox-sdk/services/geocoding");
 const mapToken = process.env.MAP_TOKEN;
 const geocodingClient = mbxGeocoding({ accessToken: mapToken });
-const { cloudinary } = require("../cloudConfig");
+const hasCloudinaryCredentials =
+  process.env.CLOUD_NAME &&
+  process.env.CLOUD_API_KEY &&
+  process.env.CLOUD_API_SECRET;
 
 module.exports.index = async (req, res) => {
   const allListings = await listing.find({});
@@ -26,24 +28,9 @@ module.exports.createListing = async (req, res) => {
   const newlisting = new listing(req.body.listing);
   newlisting.owner = req.user._id;
   if (req.file) {
-    const hasCloudinaryCredentials =
-      process.env.CLOUD_NAME &&
-      process.env.CLOUD_API_KEY &&
-      process.env.CLOUD_API_SECRET;
-
-    if (hasCloudinaryCredentials) {
-      try {
-        const uploaded = await cloudinary.uploader.upload(req.file.path, {
-          folder: "majorproject_DEV",
-        });
-        newlisting.image = uploaded.secure_url;
-        fs.unlinkSync(req.file.path);
-      } catch (error) {
-        newlisting.image = `/uploads/${req.file.filename}`;
-      }
-    } else {
-      newlisting.image = `/uploads/${req.file.filename}`;
-    }
+    newlisting.image = hasCloudinaryCredentials
+      ? req.file.path
+      : `/uploads/${req.file.filename}`;
   }
   newlisting.geometry = response.body.features[0].geometry;
   req.flash("success", "New Listing successfully created!");
@@ -84,24 +71,9 @@ module.exports.updateListing = async (req, res) => {
   }
 
   if (req.file) {
-    const hasCloudinaryCredentials =
-      process.env.CLOUD_NAME &&
-      process.env.CLOUD_API_KEY &&
-      process.env.CLOUD_API_SECRET;
-
-    if (hasCloudinaryCredentials) {
-      try {
-        const uploaded = await cloudinary.uploader.upload(req.file.path, {
-          folder: "majorproject_DEV",
-        });
-        listingData.image = uploaded.secure_url;
-        fs.unlinkSync(req.file.path);
-      } catch (error) {
-        listingData.image = `/uploads/${req.file.filename}`;
-      }
-    } else {
-      listingData.image = `/uploads/${req.file.filename}`;
-    }
+    listingData.image = hasCloudinaryCredentials
+      ? req.file.path
+      : `/uploads/${req.file.filename}`;
   }
 
   await listing.findByIdAndUpdate(id, listingData);

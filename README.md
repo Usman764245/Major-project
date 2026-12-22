@@ -1,11 +1,10 @@
 # Major-project
 
-## Deploy on Render
+## Deploy on Vercel
 
-This repository includes a Render Blueprint in `render.yaml`. Push the project
-to GitHub, then in Render select **New > Blueprint** and connect this
-repository. When prompted, provide the following environment variables in
-Render's dashboard; do not commit them:
+Import this GitHub repository into a Vercel Hobby project. Vercel detects the
+Express app in `index.js`. Set the following environment variables in Vercel's
+project settings; do not commit them:
 
 - `BD_ATLAS_URL`
 - `SECRET`
@@ -14,5 +13,7 @@ Render's dashboard; do not commit them:
 - `CLOUD_API_SECRET`
 - `MAP_TOKEN`
 
-The web service listens on Render's `PORT` and waits for MongoDB to connect
-before starting. The `/listings` route is used for the deployment health check.
+Vercel runs Express as a serverless function. Listing image uploads use
+Cloudinary there because the function filesystem is not persistent. Local
+development continues to store uploaded images in `uploads/` when Cloudinary
+credentials are not configured.
