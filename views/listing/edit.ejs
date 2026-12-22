@@ -1,0 +1,103 @@
+<%layout("/layouts/boilerplate.ejs")%>
+<div class="row mt-3">
+  <div class="offset-2 col-8">
+    <h3>Edit Listing</h3>
+    <form
+      enctype="multipart/form-data"
+      method="post"
+      action="/listings/<%=listings._id%>?_method=PUT"
+      novalidate
+      class="needs-validation"
+    >
+      <div class="mb-3">
+        <label for="title" class="form-label">Title</label>
+        <input
+          type="text"
+          name="listing[title]"
+          id="title"
+          placeholder="add catchy title"
+          value="<%=listings.title%>"
+          class="form-control"
+          required
+        />
+        <div class="invalid-feedback">Please enter a title.</div>
+      </div>
+
+      <div class="mb-3">
+        <label for="description" class="form-label">Description</label>
+        <textarea
+          name="listing[description]"
+          id="description"
+          class="form-control"
+          required
+        >
+<%=listings.description%></textarea
+        >
+        <div class="invalid-feedback">Please enter a description.</div>
+      </div>
+
+      <div class="mb-3">
+        <label for="image" class="form-label">choose new image</label>
+        <div class="mb-2">
+          <img
+            src="<%=listings.image%>"
+            alt="Current listing image"
+            style="height: 10rem; width: 15rem; object-fit: cover"
+          />
+        </div>
+        <input
+          type="file"
+          name="listing[image]"
+          id="image"
+          class="form-control"
+        />
+      </div>
+
+      <div class="row">
+        <div class="mb-3 col-md-4">
+          <label for="price" class="form-label">Price</label>
+          <input
+            type="number"
+            name="listing[price]"
+            id="price"
+            placeholder="1200"
+            value="<%=listings.price%>"
+            class="form-control"
+            required
+          />
+          <div class="invalid-feedback">Please enter a price.</div>
+        </div>
+
+        <div class="mb-3 col-md-8">
+          <label for="location" class="form-label">Location</label>
+          <input
+            type="text"
+            name="listing[location]"
+            id="location"
+            placeholder="islamabad national park"
+            value="<%=listings.location%>"
+            class="form-control"
+            required
+          />
+          <div class="invalid-feedback">Please enter a location.</div>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="country" class="form-label">Country</label>
+        <input
+          type="text"
+          name="listing[country]"
+          id="country"
+          placeholder="pakistan"
+          value="<%=listings.country%>"
+          class="form-control"
+          required
+        />
+        <div class="invalid-feedback">Please enter a country.</div>
+      </div>
+
+      <button class="btn btn-dark add-btn mt-3 edt-btn">Save Changes</button>
+    </form>
+  </div>
+</div>

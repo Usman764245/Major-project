@@ -1,0 +1,89 @@
+<%layout("/layouts/boilerplate.ejs")%>
+<h3>Add New Listing :</h3>
+<!-- <br><br> -->
+<div class="row offset-2 mt-3">
+  <div class="col-8">
+    <form
+      action="/listings"
+      method="post"
+      novalidate
+      class="needs-validation"
+      enctype="multipart/form-data"
+    >
+      <div class="mb-3">
+        <label for="title" class="form-label">Title</label>
+        <input
+          type="text"
+          name="listing[title]"
+          placeholder="add catchy title"
+          id=""
+          class="form-control"
+          required
+        />
+        <div class="invalid-feedback">Please enter a title.</div>
+        <div class="valid-feedback">Looks good.</div>
+      </div>
+
+      <div class="mb-3">
+        <label for="description" class="form-label">Discription</label>
+        <textarea
+          name="listing[description]"
+          class="form-control"
+          id=""
+          required
+        ></textarea>
+        <div class="invalid-feedback">please enter short discription</div>
+      </div>
+
+      <div class="mb-3">
+        <label for="image" class="form-label">image link</label>
+        <input type="file" name="listing[image]" class="form-control" id="" />
+        required
+      </div>
+      <div class="row">
+        <div class="mb-3 col-md-4">
+          <label for="price" class="form-label">price</label>
+
+          <input
+            type="text"
+            name="listing[price]"
+            placeholder="1200"
+            id=""
+            class="form-control"
+            required
+          />
+          <div class="invalid-feedback">price should be validate</div>
+        </div>
+
+        <div class="mb-3 col-md-8">
+          <label for="location" class="form-label">location</label>
+          <input
+            type="text"
+            name="listing[location]"
+            placeholder="islamabad national park"
+            class="form-control"
+            required
+            id=""
+          />
+          <div class="invalid-feedback">location should be validate</div>
+        </div>
+      </div>
+
+      <div class="mb-3">
+        <label for="country" class="form-label">country</label>
+        <input
+          type="text"
+          name="listing[country]"
+          placeholder="pakistan"
+          class="form-control"
+          id=""
+          required
+        />
+        <div class="invalid-feedback">country should be validate</div>
+      </div>
+
+      <button class="btn btn-dark add-btn mt-3">Add</button>
+      <br /><br />
+    </form>
+  </div>
+</div>
