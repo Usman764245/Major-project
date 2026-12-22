@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: majorproject
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /listings
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: BD_ATLAS_URL
+        sync: false
+      - key: SECRET
+        sync: false
+      - key: CLOUD_NAME
+        sync: false
+      - key: CLOUD_API_KEY
+        sync: false
+      - key: CLOUD_API_SECRET
+        sync: false
+      - key: MAP_TOKEN
+        sync: false

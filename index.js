@@ -64,9 +64,12 @@ async function main() {
 main()
   .then(() => {
     console.log("connection success to db");
+    const port = process.env.PORT || 3000;
+    app.listen(port, () => console.log(`server is listening on ${port}`));
   })
   .catch((err) => {
-    console.log(err);
+    console.error("Failed to connect to database", err);
+    process.exit(1);
   });
 
 app.use((req, res, next) => {
@@ -88,5 +91,3 @@ app.use((err, req, res, next) => {
   let { status = 500, message = "internal server error !" } = err;
   res.status(status).render("error.ejs", { message });
 });
-
-app.listen(3000, (req, res) => console.log(`server is listing at 3000`));
